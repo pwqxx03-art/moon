@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>MOON RABBIT PROJECT</title>
+<style>
+:root{
+  --bg:#000000;
+  --panel:rgba(10,10,10,.82);
+  --line:rgba(255,255,255,.18);
+  --text:#f5f5f5;
+  --muted:#b7b7b7;
+  --cyan:#ffffff;
+  --cyan2:#e6e6e6;
+  --blueprint:#040404;
+  --danger:#ff4f5d;
+  --gold:#d8d8d8;
+  --violet:#cfcfcf;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;scroll-behavior:smooth}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-3;
+  background:
+    radial-gradient(circle at 86% 22%, rgba(255,255,255,.18) 0 0.4%, transparent 0.5%),
+    radial-gradient(circle at 84% 18%, rgba(255,255,255,.08) 0 1.2%, transparent 1.3%),
+    radial-gradient(circle at 90% 28%, rgba(255,255,255,.07) 0 1.6%, transparent 1.7%),
+    radial-gradient(circle at 79% 29%, rgba(255,255,255,.06) 0 1.9%, transparent 2.05%),
+    radial-gradient(circle at 88% 36%, rgba(255,255,255,.05) 0 2.3%, transparent 2.45%),
+    radial-gradient(circle at 14% 74%, rgba(255,255,255,.03) 0 2.8%, transparent 2.95%),
+    radial-gradient(circle at 22% 18%, rgba(255,255,255,.02) 0 4%, transparent 4.15%),
+    radial-gradient(circle at 82% 22%, rgba(244,244,244,.18) 0 18%, rgba(215,215,215,.14) 18.5%, rgba(160,160,160,.10) 26%, rgba(70,70,70,.03) 33%, transparent 33.5%),
+    radial-gradient(circle at 83% 23%, rgba(255,255,255,.08) 0 5%, transparent 5.2%),
+    radial-gradient(circle at 77% 16%, rgba(255,255,255,.06) 0 3%, transparent 3.2%),
+    radial-gradient(circle at 89% 31%, rgba(255,255,255,.06) 0 4%, transparent 4.2%),
+    linear-gradient(180deg,#000000,#020202 42%,#000000);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-2;opacity:.18;
+  background-image:radial-gradient(#ffffff 1px,transparent 1px),radial-gradient(#ffffff 1px,transparent 1px);
+  background-size:88px 88px,144px 144px;
+  background-position:0 0,36px 52px;
+  animation:stars 34s linear infinite;
+}
+@keyframes stars{to{transform:translateY(72px)}}
+
+.intro{
+  position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#000;overflow:hidden;
+  animation:introFade 3s ease forwards;
+}
+.intro::before{
+  content:"";width:150vmax;height:150vmax;border-radius:50%;
+  background:
+    repeating-conic-gradient(from 0deg,rgba(141,234,255,.85) 0 7deg,transparent 7deg 15deg,rgba(194,168,255,.75) 15deg 20deg,transparent 20deg 32deg),
+    radial-gradient(circle,transparent 0 11%,rgba(255,255,255,.13) 12%,transparent 25%,rgba(141,234,255,.14) 45%,transparent 74%);
+  animation:worm 2.7s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.intro .title{
+  position:absolute;text-align:center;letter-spacing:.25em;text-shadow:0 0 24px rgba(141,234,255,.75);
+  font-family:Georgia,serif;animation:introText 2.3s ease forwards;
+}
+.intro .title b{display:block;font-size:clamp(34px,7vw,86px)}
+.intro .title span{font-size:12px;color:#bfd8ee}
+@keyframes worm{0%{transform:scale(.05) rotate(0);opacity:0}35%{opacity:1}100%{transform:scale(1.25) rotate(260deg);opacity:0}}
+@keyframes introText{0%{opacity:0;transform:translateY(20px)}30%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes introFade{0%,80%{opacity:1;pointer-events:auto}100%{opacity:0;pointer-events:none}}
+
+nav{
+  position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:40;
+  display:flex;gap:8px;padding:8px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(3,8,18,.74);backdrop-filter:blur(14px);
+}
+nav a{color:var(--text);text-decoration:none;padding:10px 14px;border-radius:999px;font-size:13px;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.09)}
+
+header{
+  min-height:78vh;display:grid;place-items:center;padding:90px 22px 28px;position:relative;overflow:hidden;
+}
+.moon{
+  position:absolute;
+  right:-8vw;
+  top:-2vh;
+  width:min(60vw,820px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,.035), rgba(255,255,255,.012) 48%, transparent 74%),
+    url("assets/asset_001.png") center/cover no-repeat;
+  opacity:.50;
+  box-shadow:0 0 130px rgba(255,255,255,.075);
+  filter:grayscale(1) contrast(1.12) brightness(.92) drop-shadow(0 0 12px rgba(255,255,255,.08));
+}
+.hero{
+  width:min(1160px,100%);display:grid;grid-template-columns:1fr;gap:24px;align-items:center;
+}
+.eyebrow{color:#ffffff;font-size:12px;font-weight:700;letter-spacing:.34em}
+h1{margin:12px 0 14px;font-size:clamp(50px,8vw,112px);line-height:.88;font-family:Georgia,serif}
+.subtitle{color:var(--muted);line-height:1.8;max-width:730px;font-size:18px}
+.hero-card{
+  border:1px solid var(--line);background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+  border-radius:28px;padding:22px;backdrop-filter:blur(16px);box-shadow:0 25px 80px rgba(0,0,0,.42);
+}
+.signal{display:grid;gap:12px}
+.signal .row{
+  display:flex;justify-content:space-between;gap:12px;padding:13px 15px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.18);
+}
+.signal .row span{color:var(--muted)}
+
+section{width:min(1280px,100%);margin:0 auto;padding:72px 22px}
+.section-head{margin-bottom:18px}
+h2{margin:0 0 8px;font-size:clamp(30px,4vw,54px);font-family:Georgia,serif}
+.hint{color:var(--muted);line-height:1.75}
+
+.map-shell{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(290px,.48fr);gap:18px;align-items:start}
+.map-card{
+  border:1px solid var(--line);border-radius:28px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  backdrop-filter:blur(12px);box-shadow:0 24px 80px rgba(0,0,0,.38);
+}
+.map-tools{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;
+  border-bottom:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.18);flex-wrap:wrap;
+}
+.map-tools b{font-size:13px;letter-spacing:.18em;color:#ffffff}
+.map-buttons{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.map-buttons button{
+  cursor:pointer;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:var(--text);
+  padding:10px 12px;border-radius:12px;min-width:42px;
+}
+.map-buttons button:hover{background:rgba(255,255,255,.11)}
+.zoomText{color:var(--muted);font-size:13px;min-width:48px;text-align:center}
+
+.map-viewport{
+  position:relative;height:min(80vh,940px);overflow:hidden;
+  background:
+    radial-gradient(circle at 14% 22%,rgba(255,255,255,.05) 0 2.4%,transparent 2.9%),
+    radial-gradient(circle at 27% 74%,rgba(255,255,255,.045) 0 3.6%,transparent 4.2%),
+    radial-gradient(circle at 43% 34%,rgba(255,255,255,.038) 0 2.1%,transparent 2.7%),
+    radial-gradient(circle at 71% 28%,rgba(255,255,255,.042) 0 2.8%,transparent 3.3%),
+    radial-gradient(circle at 84% 76%,rgba(255,255,255,.05) 0 4.2%,transparent 4.9%),
+    radial-gradient(circle at 20% 64%,rgba(255,255,255,.025) 0 5%,transparent 5.2%),
+    linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),
+    #000000;
+  background-size:auto,auto,auto,auto,auto,auto,26px 26px,26px 26px,auto;
+}
+.map-stage{
+  position:absolute;inset:0;cursor:grab;user-select:none;touch-action:none;transform-origin:center center;
+}
+.map-stage:active{cursor:grabbing}
+.map-world{
+  position:absolute;left:50%;top:50%;width:1280px;height:920px;transform:translate(-50%,-50%);
+}
+.map-world svg{width:100%;height:100%;display:block}
+
+/* blueprint */
+.bp-line{stroke:#ffffff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bp-thin{stroke:rgba(255,255,255,.52);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bp-faint{stroke:rgba(255,255,255,.22);stroke-width:1;fill:none}
+.bp-fill{fill:rgba(255,255,255,.02)}
+.bp-fill2{fill:rgba(255,255,255,.04)}
+.bp-tube{fill:rgba(141,234,255,.055);stroke:#ffffff;stroke-width:3}
+.bp-hatch{stroke:rgba(255,255,255,.34);stroke-width:1.2}
+.title-block{fill:rgba(4,10,22,.78);stroke:rgba(141,234,255,.4);stroke-width:1.5}
+.bp-label-bg{fill:rgba(2,8,18,.88);stroke:rgba(255,255,255,.16);stroke-width:1}
+.bp-label{fill:#ffffff;font-weight:800;font-size:18px;letter-spacing:.02em}
+.bp-small{fill:#f0f0f0;font-size:13px;letter-spacing:.08em}
+.bp-tiny{fill:rgba(210,246,255,.85);font-size:11px;letter-spacing:.08em}
+.marker-dot{fill:#ff4f5d;stroke:#fff;stroke-width:2.5}
+.marker-line{stroke:#fff;stroke-width:2;stroke-linecap:round}
+.marker-label-bg{fill:rgba(2,8,18,.92);stroke:rgba(255,255,255,.18);stroke-width:1}
+.marker-label{fill:#fff;font-weight:800;font-size:14px}
+.static-glow{filter:drop-shadow(0 0 8px rgba(255,255,255,.10))}
+.outline-anim{animation:outlinePulse 4s ease-in-out infinite}
+.flow{stroke-dasharray:14 10;animation:flow 7s linear infinite}
+@keyframes outlinePulse{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes flow{to{stroke-dashoffset:-120}}
+
+/* side panel */
+.sidepanel{display:grid;gap:16px}
+.info-card{
+  border:1px solid var(--line);border-radius:24px;padding:18px;
+  background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.025));backdrop-filter:blur(12px);
+}
+.info-card h3{margin:0 0 12px;font-size:18px;letter-spacing:.08em;color:#ffffff}
+.legend{display:grid;gap:10px}
+.legend div{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.legend b{color:var(--text)}
+.mini{width:10px;height:10px;border-radius:50%;background:var(--danger);border:1px solid #fff;flex:0 0 auto}
+.room-box{
+  border:1px dashed rgba(241,216,141,.4);padding:14px;border-radius:16px;color:var(--muted);line-height:1.7;background:rgba(241,216,141,.04);
+}
+.room-box b{color:var(--gold)}
+
+.tabs{display:flex;gap:10px;margin:16px 0 26px}
+.tab{
+  border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05);color:var(--text);
+  padding:11px 16px;cursor:pointer;
+}
+.tab.active{border-color:rgba(141,234,255,.55);background:linear-gradient(90deg,rgba(141,234,255,.18),rgba(194,168,255,.16))}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{
+  min-height:365px;border:1px solid var(--line);border-radius:24px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.025));backdrop-filter:blur(12px);transition:.24s ease;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(141,234,255,.52);box-shadow:0 18px 60px rgba(0,0,0,.36)}
+.photo{
+  height:194px;display:grid;place-items:center;color:rgba(238,247,255,.45);font-size:13px;letter-spacing:.16em;
+  background:linear-gradient(45deg,rgba(141,234,255,.08),transparent),radial-gradient(circle at 50% 10%,rgba(255,255,255,.14),transparent 40%),rgba(0,0,0,.22);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.photo::before{content:"IMAGE SLOT"}
+.card-body{padding:18px}
+.no{color:#ffffff;font-size:13px;letter-spacing:.2em;font-family:Georgia,serif}
+.name{font-size:26px;font-weight:800;margin:7px 0 8px}
+.desc{color:var(--muted);line-height:1.66;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tags span{font-size:12px;color:#e0f0ff;padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.hidden{display:none}
+
+/* easter */
+.easter{
+  position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s ease;
+}
+.easter.show{opacity:1;visibility:visible}
+.easter-card{
+  position:relative;width:min(760px,100%);border-radius:30px;padding:30px 28px 28px;
+  border:1px solid rgba(194,168,255,.42);
+  background:radial-gradient(circle at 70% 18%,rgba(194,168,255,.16),transparent 34%),linear-gradient(160deg,rgba(11,14,29,.96),rgba(0,0,0,.96));
+  box-shadow:0 0 90px rgba(194,168,255,.24);transform:translateY(32px) scale(.97);transition:transform .72s cubic-bezier(.2,.8,.2,1);
+}
+.easter.show .easter-card{transform:translateY(0) scale(1)}
+.warning{color:var(--danger);font-size:12px;letter-spacing:.24em;font-weight:800}
+.easter h3{margin:8px 0 10px;font-family:Georgia,serif;font-size:44px}
+.easter p{color:var(--muted);line-height:1.8}
+.close-x{
+  position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:20px;
+}
+footer{text-align:center;color:var(--muted);padding:50px 18px 72px}
+
+@media (max-width:980px){
+  .hero,.map-shell{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(290px,.48fr);gap:18px;align-items:start}
+  .grid{grid-template-columns:1fr}
+  nav{width:calc(100% - 24px);overflow:auto;justify-content:center}
+  .map-viewport{
+  position:relative;height:min(80vh,940px);overflow:hidden;
+  background:
+    radial-gradient(circle at 14% 22%,rgba(255,255,255,.05) 0 2.4%,transparent 2.9%),
+    radial-gradient(circle at 27% 74%,rgba(255,255,255,.045) 0 3.6%,transparent 4.2%),
+    radial-gradient(circle at 43% 34%,rgba(255,255,255,.038) 0 2.1%,transparent 2.7%),
+    radial-gradient(circle at 71% 28%,rgba(255,255,255,.042) 0 2.8%,transparent 3.3%),
+    radial-gradient(circle at 84% 76%,rgba(255,255,255,.05) 0 4.2%,transparent 4.9%),
+    radial-gradient(circle at 20% 64%,rgba(255,255,255,.025) 0 5%,transparent 5.2%),
+    linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),
+    #000000;
+  background-size:auto,auto,auto,auto,auto,auto,26px 26px,26px 26px,auto;
+}
+  .map-world{width:1120px;height:805px}
+}
+</style>
+<style>
+.crater-field{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  overflow:hidden;
+}
+.crater{
+  position:absolute;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(0,0,0,.18) 0 54%, rgba(255,255,255,.018) 55%, rgba(0,0,0,0) 72%),
+    url("assets/asset_001.png") center/cover no-repeat;
+  filter: grayscale(1) contrast(1.08) brightness(.66);
+  opacity:.08;
+  mix-blend-mode:screen;
+}
+.crater.c1{width:180px;height:180px;left:6%;top:18%;}
+.crater.c2{width:120px;height:120px;left:18%;top:62%;opacity:.06;}
+.crater.c3{width:220px;height:220px;right:14%;top:12%;opacity:.07;}
+.crater.c4{width:140px;height:140px;right:8%;top:48%;opacity:.055;}
+.crater.c5{width:190px;height:190px;left:34%;top:36%;opacity:.05;}
+.crater.c6{width:110px;height:110px;left:52%;top:78%;opacity:.055;}
+.crater.c7{width:150px;height:150px;right:26%;top:74%;opacity:.05;}
+.crater.c8{width:95px;height:95px;left:72%;top:30%;opacity:.045;}
+@media (max-width: 900px){
+  .crater.c1{width:110px;height:110px}
+  .crater.c2{width:80px;height:80px}
+  .crater.c3{width:140px;height:140px}
+  .crater.c4{width:90px;height:90px}
+  .crater.c5{width:120px;height:120px}
+  .crater.c6{width:78px;height:78px}
+  .crater.c7{width:96px;height:96px}
+  .crater.c8{width:70px;height:70px}
+}
+</style>
+<style>
+#characters{
+  position:relative;
+  overflow:hidden;
+  min-height:1180px;
+}
+#characters::before{
+  content:"";
+  position:absolute;
+  left:-180px;
+  bottom:-250px;
+  width:980px;
+  height:980px;
+  border-radius:50%;
+  background:url("assets/asset_001.png") center/cover no-repeat;
+  opacity:.20;
+  filter:grayscale(1) contrast(1.12) brightness(.70) blur(.18px);
+  pointer-events:none;
+  z-index:0;
+}
+#characters::after{
+  content:"";
+  position:absolute;
+  left:-240px;
+  bottom:-300px;
+  width:1080px;
+  height:1080px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.06), transparent 72%);
+  pointer-events:none;
+  z-index:0;
+}
+#characters > *{
+  position:relative;
+  z-index:1;
+}
+@media (max-width:900px){
+  #characters::before{
+    width:620px;
+    height:620px;
+    left:-170px;
+    bottom:-165px;
+    opacity:.16;
+  }
+  #characters::after{
+    width:700px;
+    height:700px;
+    left:-210px;
+    bottom:-205px;
+  }
+}
+</style>
+<style>
+body::selection{background:rgba(255,255,255,.18);color:#fff}
+.skeleton-bg{
+  position:fixed;
+  right:-190px;
+  bottom:2vh;
+  width:min(62vw,980px);
+  aspect-ratio: 1.53 / 1;
+  background:url("assets/asset_002.png") center/contain no-repeat;
+  opacity:.055;
+  filter:grayscale(1) brightness(1.08) contrast(1.05) blur(1.7px);
+  transform:rotate(-7deg);
+  pointer-events:none;
+  z-index:-1;
+  mix-blend-mode:screen;
+}
+.skeleton-bg.s2{
+  right:auto;
+  left:-260px;
+  top:118vh;
+  bottom:auto;
+  width:min(50vw,760px);
+  opacity:.04;
+  filter:grayscale(1) brightness(1.04) contrast(1.02) blur(2.2px);
+  transform:rotate(9deg) scaleX(-1);
+}
+@media (max-width: 900px){
+  .skeleton-bg{
+    right:-160px;
+    bottom:6vh;
+    width:88vw;
+    opacity:.05;
+  }
+  .skeleton-bg.s2{
+    left:-210px;
+    top:145vh;
+    width:78vw;
+    opacity:.032;
+  }
+}
+</style>
+<style>
+.hero-skeleton{
+  position:absolute;
+  left:-60px;
+  bottom:-120px;
+  width:min(72vw,1200px);
+  height:520px;
+  background:url("assets/asset_003.png") center/contain no-repeat;
+  opacity:.16;
+  filter:grayscale(1) brightness(1.08) contrast(1.06) blur(.45px);
+  transform:rotate(-3deg);
+  pointer-events:none;
+  z-index:1;
+  mix-blend-mode:screen;
+}
+.hero-skeleton::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg, rgba(0,0,0,.20) 0%, rgba(0,0,0,.06) 38%, rgba(0,0,0,.18) 100%);
+}
+header .hero{
+  position:relative;
+  z-index:3;
+}
+header .moon{
+  z-index:1;
+}
+@media (max-width:900px){
+  .hero-skeleton{
+    left:-140px;
+    bottom:-60px;
+    width:118vw;
+    height:340px;
+    opacity:.11;
+  }
+}
+</style>
+<style>
+/* MOON AUDIO PLAYER */
+.music-section {
+  position: relative;
+  overflow: hidden;
+}
+.music-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 520px) minmax(300px, 1fr);
+  gap: 34px;
+  align-items: center;
+}
+.music-copy h2 {
+  margin: 0 0 14px;
+  font-size: clamp(42px, 5vw, 78px);
+  line-height: .95;
+  letter-spacing: .02em;
+}
+.music-copy .eyebrow {
+  margin-bottom: 18px;
+}
+.music-copy p {
+  max-width: 620px;
+  color: rgba(255,255,255,.84);
+  line-height: 1.9;
+}
+.music-meta {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+.music-meta div {
+  display:flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.02));
+}
+.music-meta span:first-child {
+  color: rgba(255,255,255,.52);
+  letter-spacing: .08em;
+}
+.music-meta span:last-child {
+  font-weight: 600;
+}
+
+.moon-audio-panel {
+  position: relative;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.moon-audio-panel::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 620px;
+  height: 620px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.06), rgba(255,255,255,.015) 46%, transparent 72%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.moon-audio-wrap {
+  position: relative;
+  width: min(84vw, 560px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+#moonVisualizer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.moon-core {
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.12),
+    0 0 45px rgba(255,255,255,.07),
+    inset 0 0 60px rgba(0,0,0,.25);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,.12), transparent 48%),
+    url("assets/asset_001.png") center / cover no-repeat;
+  filter: grayscale(1) contrast(1.05) brightness(.92);
+}
+.moon-core::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255,255,255,.06), transparent 26%),
+    linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.20));
+}
+.audio-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  width: min(92%, 420px);
+  padding: 14px 16px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(7,8,11,.72);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px rgba(0,0,0,.34);
+}
+.audio-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.68);
+}
+.audio-title {
+  font-size: 18px;
+  letter-spacing: .02em;
+  text-transform: none;
+  color: #fff;
+  font-weight: 700;
+}
+.audio-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.audio-buttons button {
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.04);
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: .2s ease;
+}
+.audio-buttons button:hover {
+  background: rgba(255,255,255,.09);
+  transform: translateY(-1px);
+}
+.audio-buttons button.primary {
+  min-width: 108px;
+  background: rgba(255,255,255,.10);
+}
+.audio-time {
+  margin-left: auto;
+  color: rgba(255,255,255,.72);
+  font-variant-numeric: tabular-nums;
+}
+.seek-row, .volume-row {
+  display:flex;
+  align-items:center;
+  gap: 12px;
+}
+.seek-row { margin-bottom: 10px; }
+.seek-row label, .volume-row label {
+  width: 50px;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.52);
+}
+.seek-row input[type="range"], .volume-row input[type="range"] {
+  flex: 1;
+  accent-color: #fff;
+}
+#audioElement {
+  display:none;
+}
+
+.music-section .crater-ghost {
+  position:absolute;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255,255,255,.055), rgba(255,255,255,.014) 48%, transparent 72%);
+  mix-blend-mode: screen;
+  opacity: .42;
+  pointer-events:none;
+}
+.music-section .cr1 { width: 180px; height:180px; left: -40px; top: 60px; }
+.music-section .cr2 { width: 120px; height:120px; right: 6%; bottom: 70px; }
+.music-section .cr3 { width: 90px; height:90px; left: 42%; bottom: 30px; }
+
+@media (max-width: 980px) {
+  .music-layout {
+    grid-template-columns: 1fr;
+  }
+  .moon-audio-panel {
+    min-height: 560px;
+    order: -1;
+  }
+}
+@media (max-width: 640px) {
+  .moon-audio-panel {
+    min-height: 480px;
+  }
+  .audio-controls {
+    bottom: 10px;
+    width: calc(100% - 16px);
+  }
+  .music-copy h2 {
+    font-size: clamp(36px, 13vw, 64px);
+  }
+}
+</style>
+<style>
+/* LYRICS PANEL */
+.lyrics-panel{
+  margin-top: 26px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(255,255,255,.06), transparent 34%),
+    linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+  overflow: hidden;
+}
+.lyrics-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:14px 18px;
+  border-bottom:1px solid rgba(255,255,255,.10);
+  background:rgba(0,0,0,.24);
+}
+.lyrics-head span{
+  color:rgba(255,255,255,.55);
+  font-size:12px;
+  letter-spacing:.22em;
+  font-weight:800;
+}
+.lyrics-head strong{
+  color:#fff;
+  font-size:16px;
+}
+.lyrics-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  max-height:520px;
+  overflow:auto;
+}
+.lyrics-grid article{
+  padding:18px;
+}
+.lyrics-grid article:first-child{
+  border-right:1px solid rgba(255,255,255,.10);
+}
+.lyrics-grid h3{
+  margin:0 0 14px;
+  color:#fff;
+  font-size:13px;
+  letter-spacing:.18em;
+}
+.lyrics-grid pre{
+  margin:0;
+  white-space:pre-wrap;
+  word-break:keep-all;
+  font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
+  color:rgba(255,255,255,.82);
+  font-size:14px;
+  line-height:1.85;
+}
+@media (max-width:980px){
+  .lyrics-grid{
+    grid-template-columns:1fr;
+    max-height:680px;
+  }
+  .lyrics-grid article:first-child{
+    border-right:0;
+    border-bottom:1px solid rgba(255,255,255,.10);
+  }
+}
+</style>
+<style>
+/* MUSIC COMPACT REPOSITION */
+#music .music-layout{
+  grid-template-columns:minmax(420px, 0.92fr) minmax(440px, 1.08fr) !important;
+  align-items:start !important;
+  gap:42px !important;
+}
+#music .music-copy{
+  max-width:none !important;
+}
+#music .lyrics-panel{
+  margin-top:20px !important;
+  width:100% !important;
+}
+#music .lyrics-grid{
+  max-height:560px !important;
+}
+#music .moon-audio-panel{
+  min-height:0 !important;
+  height:auto !important;
+  align-self:start !important;
+  padding-top:26px !important;
+  display:flex !important;
+  justify-content:center !important;
+  align-items:flex-start !important;
+}
+#music .moon-audio-wrap{
+  width:min(42vw, 620px) !important;
+  max-width:620px !important;
+  min-width:460px !important;
+}
+#music .moon-core{
+  inset:14% !important;
+}
+#music .audio-controls{
+  bottom:22px !important;
+  width:min(92%, 430px) !important;
+}
+#music .music-copy > p,
+#music .music-meta{
+  display:none !important;
+}
+@media (max-width:1100px){
+  #music .music-layout{
+    grid-template-columns:1fr !important;
+  }
+  #music .moon-audio-panel{
+    order:0 !important;
+    padding-top:8px !important;
+  }
+  #music .moon-audio-wrap{
+    width:min(92vw, 560px) !important;
+    min-width:0 !important;
+  }
+}
+</style>
+<style>
+/* FINAL MUSIC SIDE-BY-SIDE FIX */
+#music{
+  padding-top:72px !important;
+}
+#music .music-layout{
+  display:grid !important;
+  grid-template-columns:minmax(520px, 0.9fr) minmax(440px, 0.8fr) !important;
+  gap:34px !important;
+  align-items:start !important;
+}
+#music .music-copy{
+  max-width:none !important;
+}
+#music .music-copy > p,
+#music .music-meta{
+  display:none !important;
+}
+#music .lyrics-panel{
+  margin-top:18px !important;
+  width:100% !important;
+}
+#music .lyrics-grid{
+  max-height:540px !important;
+}
+#music .moon-audio-panel{
+  min-height:0 !important;
+  height:auto !important;
+  padding-top:138px !important;
+  align-self:start !important;
+  display:flex !important;
+  justify-content:center !important;
+  align-items:flex-start !important;
+  order:0 !important;
+}
+#music .moon-audio-panel::before{
+  width:520px !important;
+  height:520px !important;
+}
+#music .moon-audio-wrap{
+  width:min(38vw, 520px) !important;
+  min-width:420px !important;
+  max-width:520px !important;
+}
+#music .moon-core{
+  inset:14% !important;
+}
+#music .audio-controls{
+  bottom:18px !important;
+  width:min(92%, 410px) !important;
+  padding:12px 14px 14px !important;
+}
+#music .audio-title{
+  font-size:16px !important;
+}
+#music .audio-buttons{
+  gap:8px !important;
+}
+#music .audio-buttons button{
+  padding:9px 12px !important;
+}
+#music .audio-buttons button.primary{
+  min-width:94px !important;
+}
+#music .audio-time{
+  font-size:14px !important;
+}
+@media (max-width:1180px){
+  #music .music-layout{
+    grid-template-columns:1fr !important;
+  }
+  #music .moon-audio-panel{
+    padding-top:18px !important;
+  }
+  #music .moon-audio-wrap{
+    width:min(92vw,560px) !important;
+    min-width:0 !important;
+  }
+}
+</style>
+<style>
+/* CHARACTER IMAGE UPDATE */
+.card .photo{
+  background-size:cover !important;
+  background-position:center 20% !important;
+  background-repeat:no-repeat !important;
+  min-height:230px;
+}
+.card .photo::before{
+  content:"" !important;
+  display:none !important;
+}
+.subject-00{
+  border-color:rgba(255,255,255,.22) !important;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,.08), transparent 36%),
+    linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.025)) !important;
+}
+.subject-00 .no{color:#fff !important;}
+.easter-photo{
+  width:100%;
+  height:360px;
+  border-radius:22px;
+  margin:18px 0 16px;
+  background-size:cover;
+  background-position:center 18%;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.20);
+}
+@media (max-width:900px){
+  .card .photo{min-height:250px;}
+  .easter-photo{height:280px;}
+}
+</style>
+<style>
+/* ORIGINAL PHOTO CLICK PREVIEW */
+.zoomable-photo{ cursor:pointer; }
+.zoomable-photo::after{
+  content:"CLICK : ORIGINAL VIEW";
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  padding:7px 10px;
+  border-radius:999px;
+  background:rgba(0,0,0,.62);
+  border:1px solid rgba(255,255,255,.16);
+  color:rgba(255,255,255,.72);
+  font-size:11px;
+  letter-spacing:.08em;
+  opacity:0;
+  transition:.2s ease;
+  pointer-events:none;
+}
+.zoomable-photo:hover::after{ opacity:1; }
+.photo, .easter-photo, .hidden-photo{ position:relative; }
+
+#photoPreview{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+  background:rgba(0,0,0,.84);
+  backdrop-filter:blur(10px);
+}
+#photoPreview.show{ display:flex; }
+#photoPreview figure{
+  margin:0;
+  position:relative;
+  max-width:min(88vw, 980px);
+  max-height:88vh;
+}
+#photoPreview img{
+  display:block;
+  max-width:100%;
+  max-height:88vh;
+  object-fit:contain;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 24px 90px rgba(0,0,0,.55);
+}
+#photoPreview figcaption{
+  position:absolute;
+  left:16px;
+  bottom:16px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(0,0,0,.62);
+  border:1px solid rgba(255,255,255,.14);
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+#photoPreview .preview-close{
+  position:absolute;
+  right:-14px;
+  top:-14px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(0,0,0,.72);
+  color:#fff;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.hidden-subject-card{
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:26px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,.08), transparent 35%),
+    linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+}
+.hidden-photo{
+  height:360px;
+  background-size:cover;
+  background-position:center 18%;
+  background-repeat:no-repeat;
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+.hidden-body{ padding:22px; }
+.hidden-body .no{
+  color:#fff;
+  font-size:14px;
+  letter-spacing:.22em;
+  font-family:Georgia,serif;
+}
+.hidden-body .name{
+  margin:10px 0 14px;
+  font-size:36px;
+  font-weight:900;
+}
+.hidden-body .desc{
+  color:rgba(255,255,255,.78);
+  line-height:1.75;
+  font-size:15px;
+}
+@media (max-width:900px){
+  .hidden-photo{ height:300px; }
+}
+</style>
+<style>
+/* HUMAN CHARACTER IMAGE UPDATE */
+.human-card .photo{
+  background-size:cover !important;
+  background-position:center 16% !important;
+  background-repeat:no-repeat !important;
+}
+.human-card{
+  border-color:rgba(255,255,255,.18);
+}
+</style>
+<style>
+/* RESEARCHER PROFILE META */
+.profile-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:2px 0 12px;
+}
+.profile-meta span{
+  display:inline-flex;
+  align-items:center;
+  padding:6px 9px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.055);
+  color:rgba(255,255,255,.78);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+</style>
+<style>
+/* RABBIT HEIGHT META */
+.rabbit-meta{
+  margin-top:0;
+  margin-bottom:12px;
+}
+.rabbit-meta span{
+  border-color:rgba(255,255,255,.16);
+  background:rgba(255,255,255,.065);
+}
+</style>
+<style>
+/* CHARACTER FETISH TAG UPDATE */
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.tags span{
+  white-space:normal;
+  line-height:1.25;
+  max-width:100%;
+}
+</style>
+<style>
+/* RESEARCHER FACE POSITION FIX */
+.human-card .photo{
+  background-position:center 48% !important;
+}
+</style>
+<style>
+/* FIXED BLUEPRINT MAP SIZE */
+#blueprint .map-shell{
+  align-items:start !important;
+}
+
+#blueprint .map-card{
+  max-width:100% !important;
+}
+
+#blueprint .map-viewport{
+  height:clamp(520px, 62vh, 720px) !important;
+  max-height:720px !important;
+  min-height:520px !important;
+  overflow:hidden !important;
+}
+
+#blueprint .map-stage{
+  width:100% !important;
+  height:100% !important;
+  overflow:hidden !important;
+}
+
+#blueprint .map-world{
+  width:1080px !important;
+  height:775px !important;
+}
+
+@media (max-width:980px){
+  #blueprint .map-shell{
+    grid-template-columns:1fr !important;
+  }
+  #blueprint .map-viewport{
+    height:560px !important;
+    max-height:560px !important;
+    min-height:560px !important;
+  }
+  #blueprint .map-world{
+    width:980px !important;
+    height:704px !important;
+  }
+}
+
+@media (max-width:640px){
+  #blueprint .map-viewport{
+    height:480px !important;
+    max-height:480px !important;
+    min-height:480px !important;
+  }
+  #blueprint .map-world{
+    width:880px !important;
+    height:632px !important;
+  }
+}
+</style>
+<style>
+/* MAP BUTTON ZOOM ONLY */
+#zoomIn,
+#zoomOut,
+#resetView{
+  opacity:1 !important;
+  cursor:pointer !important;
+  pointer-events:auto !important;
+}
+#zoomText{
+  color:#fff !important;
+  font-weight:800 !important;
+}
+</style>
+<style>
+/* HUMAN HOVER PHOTO SWAP */
+.hover-swap-photo{
+  transition:transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+.hover-swap-photo:hover,
+.hover-swap-photo:focus-visible{
+  filter:brightness(1.03);
+}
+</style>
+<style>
+/* BIG ORIGINAL IMAGE PREVIEW FIX */
+#photoPreview{
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  z-index:99999 !important;
+  background:rgba(0,0,0,.92) !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:18px !important;
+  box-sizing:border-box !important;
+}
+#photoPreview figure{
+  width:96vw !important;
+  height:94vh !important;
+  max-width:96vw !important;
+  max-height:94vh !important;
+  margin:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:10px !important;
+}
+#photoPreview img{
+  width:auto !important;
+  height:auto !important;
+  max-width:96vw !important;
+  max-height:88vh !important;
+  object-fit:contain !important;
+  border-radius:14px !important;
+  box-shadow:0 0 40px rgba(255,255,255,.12) !important;
+}
+#photoPreview figcaption{
+  font-size:13px !important;
+  letter-spacing:.16em !important;
+  color:rgba(255,255,255,.74) !important;
+}
+#photoPreview .preview-close{
+  position:fixed !important;
+  top:18px !important;
+  right:22px !important;
+  z-index:100000 !important;
+}
+</style>
+
+
+<style>
+/* SUBJECT-00 HOLOGRAM REVEAL */
+.easter{
+  perspective:1200px !important;
+}
+.easter::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(155,235,255,.18) 0px,
+      rgba(155,235,255,.18) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+  mix-blend-mode:screen;
+}
+.easter.show::before{
+  animation:holoScanOverlay 1.25s ease-out forwards;
+}
+.easter-card{
+  overflow:hidden !important;
+  isolation:isolate;
+}
+.easter-card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  z-index:2;
+  pointer-events:none;
+  opacity:0;
+  background:
+    linear-gradient(100deg, transparent 0%, rgba(170,245,255,.55) 42%, rgba(255,255,255,.9) 50%, rgba(190,150,255,.48) 58%, transparent 100%),
+    repeating-linear-gradient(to bottom, rgba(255,255,255,.16) 0 1px, transparent 1px 8px);
+  mix-blend-mode:screen;
+  transform:translateX(-120%);
+}
+.easter-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  opacity:0;
+  border-radius:30px;
+  box-shadow:
+    inset 0 0 28px rgba(130,240,255,.55),
+    inset 0 0 80px rgba(185,145,255,.22),
+    0 0 34px rgba(130,240,255,.34);
+}
+.easter.show .easter-card{
+  animation:holoMaterialize 1.15s cubic-bezier(.17,.84,.27,1) both !important;
+}
+.easter.show .easter-card::before{
+  animation:holoBeam 1.18s ease-out forwards;
+}
+.easter.show .easter-card::after{
+  animation:holoFrameFlicker 1.6s ease-out forwards;
+}
+.easter.show .hidden-subject-card{
+  animation:holoCardFlicker 1.35s steps(2,end) both;
+}
+.easter.show .hidden-photo{
+  animation:holoImageWake 1.4s ease-out both;
+}
+.easter.show .warning{
+  animation:holoTextBlink 1.1s steps(2,end) both;
+  text-shadow:0 0 14px rgba(141,234,255,.8);
+}
+@keyframes holoMaterialize{
+  0%{
+    opacity:0;
+    transform:translateY(34px) scale(.92) rotateX(8deg);
+    filter:blur(14px) brightness(1.9) saturate(1.8);
+    clip-path:inset(50% 0 50% 0);
+  }
+  18%{
+    opacity:.35;
+    clip-path:inset(38% 0 41% 0);
+  }
+  36%{
+    opacity:.72;
+    transform:translateY(-4px) scale(1.018) rotateX(-2deg);
+    filter:blur(4px) brightness(1.45) saturate(1.5);
+    clip-path:inset(12% 0 14% 0);
+  }
+  53%{
+    opacity:.52;
+    transform:translateY(2px) scale(.99);
+    clip-path:inset(0 0 0 0);
+  }
+  68%{
+    opacity:1;
+    transform:translateY(0) scale(1.006);
+    filter:blur(1px) brightness(1.2);
+  }
+  100%{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    filter:blur(0) brightness(1);
+    clip-path:inset(0 0 0 0);
+  }
+}
+@keyframes holoBeam{
+  0%{opacity:0;transform:translateX(-120%) skewX(-12deg)}
+  22%{opacity:.9}
+  58%{opacity:.72;transform:translateX(45%) skewX(-12deg)}
+  100%{opacity:0;transform:translateX(140%) skewX(-12deg)}
+}
+@keyframes holoFrameFlicker{
+  0%,10%,21%,32%{opacity:.9}
+  6%,15%,26%{opacity:.18}
+  48%{opacity:.7}
+  100%{opacity:.26}
+}
+@keyframes holoCardFlicker{
+  0%{opacity:.18;transform:translateX(-8px)}
+  10%{opacity:.78;transform:translateX(6px)}
+  18%{opacity:.42;transform:translateX(-4px)}
+  28%{opacity:1;transform:translateX(0)}
+  100%{opacity:1;transform:translateX(0)}
+}
+@keyframes holoImageWake{
+  0%{filter:grayscale(1) brightness(1.9) contrast(1.6) hue-rotate(170deg);opacity:.22}
+  35%{filter:grayscale(.8) brightness(1.6) contrast(1.4) hue-rotate(120deg);opacity:.65}
+  70%{filter:grayscale(.25) brightness(1.15) contrast(1.15) hue-rotate(20deg);opacity:1}
+  100%{filter:none;opacity:1}
+}
+@keyframes holoTextBlink{
+  0%,12%,28%{opacity:0}
+  8%,18%,36%,100%{opacity:1}
+}
+@keyframes holoScanOverlay{
+  0%{opacity:.45;transform:translateY(-12px)}
+  65%{opacity:.16}
+  100%{opacity:0;transform:translateY(18px)}
+}
+</style>
+
+
+<style>
+/* SUBJECT-00 CRT TV STATIC REVEAL */
+.easter.show .easter-card{
+  animation:
+    tvPowerOn .62s cubic-bezier(.2,.9,.3,1) both,
+    crtJitter 1.25s steps(2,end) .08s both !important;
+  filter:contrast(1.08) brightness(1.08);
+}
+
+.easter.show .hidden-subject-card{
+  position:relative !important;
+  overflow:hidden !important;
+  animation:
+    tvSignalLock 1.35s steps(3,end) both,
+    holoCardFlicker 1.35s steps(2,end) both !important;
+}
+
+.easter.show .hidden-subject-card::before{
+  content:"";
+  position:absolute;
+  inset:-8%;
+  z-index:8;
+  pointer-events:none;
+  opacity:0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,.38) 0px,
+      rgba(255,255,255,.38) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(120,220,255,.24) 0px,
+      rgba(120,220,255,.24) 1px,
+      rgba(255,90,210,.14) 2px,
+      transparent 4px
+    ),
+    radial-gradient(circle at 30% 40%, rgba(255,255,255,.35), transparent 8%),
+    radial-gradient(circle at 72% 60%, rgba(255,255,255,.28), transparent 7%);
+  mix-blend-mode:screen;
+  animation:tvStaticBurst 1.25s steps(12,end) forwards;
+}
+
+.easter.show .hidden-subject-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:9;
+  pointer-events:none;
+  opacity:0;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(255,255,255,.62) 48%,
+      rgba(160,230,255,.42) 50%,
+      transparent 53%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,.12) 0px,
+      rgba(255,255,255,.12) 1px,
+      transparent 2px,
+      transparent 6px
+    );
+  mix-blend-mode:screen;
+  animation:crtScanTear 1.35s ease-out forwards;
+}
+
+.easter.show .hidden-photo{
+  animation:
+    tvImageResolve 1.35s steps(4,end) both,
+    holoImageWake 1.4s ease-out both !important;
+}
+
+.easter.show .hidden-body,
+.easter.show .warning{
+  animation:tvTextResolve 1.1s steps(2,end) both !important;
+}
+
+@keyframes tvPowerOn{
+  0%{
+    opacity:0;
+    transform:scaleX(.02) scaleY(.004);
+    filter:brightness(5) blur(3px);
+  }
+  9%{
+    opacity:1;
+    transform:scaleX(.88) scaleY(.018);
+    filter:brightness(4) blur(2px);
+  }
+  18%{
+    transform:scaleX(1.04) scaleY(.12);
+    filter:brightness(3) blur(1.5px);
+  }
+  38%{
+    transform:scaleX(.98) scaleY(1.04);
+    filter:brightness(1.9) blur(.8px);
+  }
+  100%{
+    opacity:1;
+    transform:scale(1);
+    filter:brightness(1) blur(0);
+  }
+}
+
+@keyframes crtJitter{
+  0%,100%{transform:translate(0,0)}
+  12%{transform:translate(-7px,2px)}
+  18%{transform:translate(5px,-1px)}
+  24%{transform:translate(-3px,0)}
+  31%{transform:translate(8px,1px)}
+  44%{transform:translate(0,-2px)}
+  53%{transform:translate(-5px,1px)}
+  65%{transform:translate(3px,0)}
+  78%{transform:translate(-1px,0)}
+}
+
+@keyframes tvStaticBurst{
+  0%{
+    opacity:.98;
+    transform:translate(0,0) scale(1.04);
+    background-position:0 0, 0 0, 20px 10px, 50px 40px;
+    filter:contrast(2.2) brightness(2.4);
+  }
+  12%{
+    opacity:.86;
+    transform:translate(-18px,8px) scale(1.08);
+    background-position:30px 120px, -60px 18px, 80px 30px, 10px 90px;
+  }
+  25%{
+    opacity:.92;
+    transform:translate(14px,-6px) scale(1.03);
+    background-position:-90px 45px, 70px -24px, 30px 120px, 100px 0;
+  }
+  42%{
+    opacity:.58;
+    transform:translate(-6px,4px) scale(1.02);
+    filter:contrast(1.8) brightness(1.9);
+  }
+  62%{
+    opacity:.34;
+    transform:translate(4px,0) scale(1.01);
+  }
+  78%{
+    opacity:.18;
+  }
+  100%{
+    opacity:0;
+    transform:translate(0,0) scale(1);
+    filter:contrast(1) brightness(1);
+  }
+}
+
+@keyframes crtScanTear{
+  0%{
+    opacity:1;
+    transform:translateY(-115%);
+  }
+  18%{
+    opacity:.95;
+    transform:translateY(-35%) skewX(-7deg);
+  }
+  32%{
+    opacity:.72;
+    transform:translateY(10%) skewX(5deg);
+  }
+  48%{
+    opacity:.55;
+    transform:translateY(46%) skewX(-3deg);
+  }
+  68%{
+    opacity:.3;
+    transform:translateY(88%);
+  }
+  100%{
+    opacity:0;
+    transform:translateY(120%);
+  }
+}
+
+@keyframes tvSignalLock{
+  0%{
+    opacity:.25;
+    transform:translateX(-12px);
+    filter:grayscale(1) contrast(2.2) brightness(1.8);
+  }
+  8%{
+    opacity:.95;
+    transform:translateX(11px);
+  }
+  16%{
+    opacity:.48;
+    transform:translateX(-6px);
+  }
+  24%{
+    opacity:1;
+    transform:translateX(4px);
+  }
+  36%{
+    opacity:.7;
+    transform:translateX(-2px);
+  }
+  50%{
+    opacity:1;
+    transform:translateX(0);
+    filter:grayscale(.35) contrast(1.35) brightness(1.2);
+  }
+  100%{
+    opacity:1;
+    transform:translateX(0);
+    filter:none;
+  }
+}
+
+@keyframes tvImageResolve{
+  0%{
+    opacity:.12;
+    transform:translateX(-10px);
+    filter:grayscale(1) contrast(2.4) brightness(2.2) saturate(.5);
+  }
+  15%{
+    opacity:.88;
+    transform:translateX(9px);
+    filter:grayscale(1) contrast(2.1) brightness(1.8) hue-rotate(160deg);
+  }
+  28%{
+    opacity:.42;
+    transform:translateX(-6px);
+  }
+  44%{
+    opacity:1;
+    transform:translateX(3px);
+    filter:grayscale(.65) contrast(1.6) brightness(1.4);
+  }
+  68%{
+    transform:translateX(0);
+    filter:grayscale(.2) contrast(1.15) brightness(1.1);
+  }
+  100%{
+    opacity:1;
+    transform:translateX(0);
+    filter:none;
+  }
+}
+
+@keyframes tvTextResolve{
+  0%,14%,26%{
+    opacity:0;
+    transform:translateX(-5px);
+    text-shadow:2px 0 rgba(255,0,180,.8), -2px 0 rgba(0,220,255,.8);
+  }
+  8%,20%,34%{
+    opacity:1;
+    transform:translateX(4px);
+  }
+  52%{
+    opacity:.72;
+    transform:translateX(0);
+  }
+  100%{
+    opacity:1;
+    transform:translateX(0);
+    text-shadow:none;
+  }
+}
+</style>
+
+</head>
+<body>
+<div aria-hidden="true" id="photoPreview">
+<figure>
+<button aria-label="Close image preview" class="preview-close" type="button">×</button>
+<img alt=""/>
+<figcaption></figcaption>
+</figure>
+</div>
+<div aria-hidden="true" class="skeleton-bg"></div>
+<div aria-hidden="true" class="skeleton-bg s2"></div>
+<div aria-hidden="true" class="crater-field">
+<span class="crater c1"></span>
+<span class="crater c2"></span>
+<span class="crater c3"></span>
+<span class="crater c4"></span>
+<span class="crater c5"></span>
+<span class="crater c6"></span>
+<span class="crater c7"></span>
+<span class="crater c8"></span>
+</div>
+<div class="intro"><div class="title"><b>MOON RABBIT</b><span>WORMHOLE ACCESS OPENING</span></div></div>
+<nav>
+<a href="#home">HOME</a><a href="#music">MUSIC</a>
+<a href="#map">BLUEPRINT</a>
+<a href="#characters">CHARACTERS</a>
+</nav>
+<header id="home">
+<div class="moon"></div>
+<div class="hero">
+<div>
+<div class="eyebrow">SUBJECT-00 : MOON RABBIT</div>
+<h1>MOON<br/>RABBIT<br/>PROJECT</h1>
+<p class="subtitle">
+        7년 전, 나의 목표는 명확했다. 인간이 생존할 수 없는 가혹한 달기지, 그곳에서 인간을 완벽하게 대체하여 임무를 수행할 수 있는 초월적인 인력을 창조하는 것.<br/><br/>
+그렇게 내 손으로 빚어낸 나의 피조물들. 아이들…… 아니, '달의 토끼들'.<br/><br/>
+프로젝트를 성공리에 마치고 지구로 복귀한 나에게, 지구에서의 7년은 연구 성과를 정리하고 숨을 고르는 찰나의 시간에 불과했다. 하지만 오직 나만을 바라보며, 나라는 존재가 세상의 전부이자 신앙이었던 그 아이들에게 그 시간은 잔혹한 영겁이었을 터였다.<br/><br/>
+창조주에게 버림받았다는 상실감과 굶주린 집착은, 달의 황량한 어둠 속에서 마침내 기괴한 광기로 번식했다.<br/><br/>
+7년 만에, 내가 만든 나의 피조물들을 마주하기 위해 나는 다시 달로 향하고 있다.
+      </p>
+</div>
+</div>
+<div aria-hidden="true" class="hero-skeleton"></div>
+</header>
+<section id="map">
+<div class="section-head">
+<h2>LUNAR BASE BLUEPRINT</h2>
+</div>
+<div class="map-shell">
+<div class="map-card">
+<div class="map-tools">
+<b>ENGINEERING BLUEPRINT / LUNAR BASE</b>
+<div class="map-buttons">
+<button id="zoomOut">－</button>
+<div class="zoomText" id="zoomText">65%</div>
+<button id="zoomIn">＋</button>
+<button id="resetView">RESET</button>
+</div>
+</div>
+<div class="map-viewport" id="viewport">
+<div class="map-stage" id="stage">
+<div class="map-world" id="world">
+<svg viewbox="0 0 1280 920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="softGlow">
+<fegaussianblur result="blur" stddeviation="2.7"></fegaussianblur>
+<femerge><femergenode in="blur"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
+</filter>
+<pattern height="8" id="hatch" patterntransform="rotate(45)" patternunits="userSpaceOnUse" width="8">
+<line class="bp-hatch" x1="0" x2="0" y1="0" y2="8"></line>
+</pattern>
+</defs>
+<!-- sheet border -->
+<rect fill="rgba(3,12,24,.58)" height="852" rx="18" stroke="rgba(255,255,255,.35)" stroke-width="2" width="1212" x="34" y="34"></rect>
+<rect fill="none" height="804" rx="10" stroke="rgba(255,255,255,.18)" stroke-width="1.5" width="1164" x="58" y="58"></rect>
+<!-- title block -->
+<rect class="title-block" height="94" rx="8" width="360" x="76" y="72"></rect>
+<text fill="#ffffff" font-size="28" font-weight="900" x="96" y="110">MOON RABBIT PROJECT</text>
+<text class="bp-small" x="98" y="138">LUNAR BASE / DOME-TYPE MODULE PLAN</text>
+<text class="bp-tiny" x="98" y="158">Scale 1:1200 · South Pole Sector · Access Restricted</text>
+<rect class="title-block" height="94" rx="8" width="292" x="910" y="72"></rect>
+<text class="bp-small" x="930" y="108">DRAWING NO. MRP-BP-07</text>
+<text class="bp-small" x="930" y="132">VIEW: TOP-DOWN STRUCTURAL PLAN</text>
+<text class="bp-tiny" x="930" y="154">No.00 data excluded from public index</text>
+<!-- outside equipment / rails -->
+<path class="bp-faint" d="M170 265 L270 195 M1030 265 L930 195 M170 640 L270 720 M1030 640 L930 720"></path>
+<rect class="bp-fill" height="28" rx="10" stroke="rgba(255,255,255,.35)" width="72" x="162" y="190"></rect>
+<text class="bp-tiny" text-anchor="middle" x="198" y="209">SOLAR-A</text>
+<rect class="bp-fill" height="28" rx="10" stroke="rgba(255,255,255,.35)" width="72" x="1046" y="190"></rect>
+<text class="bp-tiny" text-anchor="middle" x="1082" y="209">SOLAR-B</text>
+<circle class="bp-faint" cx="206" cy="720" r="30"></circle>
+<text class="bp-tiny" text-anchor="middle" x="206" y="724">O2</text>
+<circle class="bp-faint" cx="1074" cy="720" r="30"></circle>
+<text class="bp-tiny" text-anchor="middle" x="1074" y="724">H2O</text>
+<!-- tube corridors -->
+<g filter="url(#softGlow)">
+<rect class="bp-tube outline-anim" height="154" rx="43" width="86" x="597" y="190"></rect>
+<rect class="bp-tube outline-anim" height="74" rx="37" width="170" x="374" y="414"></rect>
+<rect class="bp-tube outline-anim" height="74" rx="37" width="170" x="736" y="414"></rect>
+<rect class="bp-tube outline-anim" height="152" rx="43" width="86" x="597" y="592"></rect>
+<rect class="bp-tube outline-anim" height="62" rx="31" transform="rotate(-38 520 323)" width="100" x="470" y="292"></rect>
+<rect class="bp-tube outline-anim" height="62" rx="31" transform="rotate(38 760 323)" width="100" x="710" y="292"></rect>
+</g>
+<g class="flow" fill="none" opacity=".75" stroke="#d8f8ff" stroke-width="2">
+<line x1="640" x2="640" y1="190" y2="344"></line>
+<line x1="374" x2="544" y1="451" y2="451"></line>
+<line x1="736" x2="906" y1="451" y2="451"></line>
+<line x1="640" x2="640" y1="592" y2="744"></line>
+</g>
+<!-- central dome -->
+<g class="static-glow outline-anim" id="central">
+<circle class="bp-fill2 bp-line" cx="640" cy="452" r="150"></circle>
+<circle class="bp-thin" cx="640" cy="452" r="124"></circle>
+<circle class="bp-faint" cx="640" cy="452" r="96"></circle>
+<circle class="bp-faint" cx="640" cy="452" r="68"></circle>
+<ellipse class="bp-thin" cx="640" cy="390" rx="110" ry="48"></ellipse>
+<ellipse class="bp-faint" cx="640" cy="426" rx="132" ry="82"></ellipse>
+<line class="bp-faint" x1="490" x2="790" y1="452" y2="452"></line>
+<line class="bp-faint" x1="640" x2="640" y1="302" y2="602"></line>
+<path class="bp-thin" d="M640 302 C586 355 568 398 568 452"></path>
+<path class="bp-thin" d="M640 302 C694 355 712 398 712 452"></path>
+<path class="bp-faint" d="M640 302 C620 360 612 402 612 452"></path>
+<path class="bp-faint" d="M640 302 C660 360 668 402 668 452"></path>
+<rect class="bp-label-bg" height="38" rx="19" width="112" x="584" y="434"></rect>
+<text class="bp-label" text-anchor="middle" x="640" y="459">중앙 돔</text>
+<text class="bp-tiny" text-anchor="middle" x="640" y="626">COMMON HUB · MEETING / LIFE SUPPORT / CONTROL</text>
+</g>
+<!-- modules -->
+<g class="static-glow outline-anim">
+<!-- observation -->
+<circle class="bp-fill bp-line" cx="640" cy="146" r="92"></circle>
+<circle class="bp-thin" cx="640" cy="146" r="72"></circle>
+<ellipse class="bp-faint" cx="640" cy="112" rx="58" ry="28"></ellipse>
+<path class="bp-thin" d="M640 54 C600 86 590 116 590 146"></path>
+<path class="bp-thin" d="M640 54 C680 86 690 116 690 146"></path>
+<rect class="bp-label-bg" height="32" rx="16" width="100" x="590" y="130"></rect>
+<text class="bp-label" font-size="16" text-anchor="middle" x="640" y="152">관측 돔</text>
+<!-- research -->
+<circle class="bp-fill bp-line" cx="314" cy="270" r="108"></circle>
+<circle class="bp-thin" cx="314" cy="270" r="84"></circle>
+<ellipse class="bp-faint" cx="314" cy="230" rx="70" ry="32"></ellipse>
+<path class="bp-thin" d="M314 162 C270 196 258 230 258 270"></path>
+<path class="bp-thin" d="M314 162 C358 196 370 230 370 270"></path>
+<rect class="bp-label-bg" height="32" rx="16" width="104" x="262" y="254"></rect>
+<text class="bp-label" font-size="16" text-anchor="middle" x="314" y="276">연구동</text>
+<rect class="bp-faint" height="34" rx="4" width="64" x="282" y="300"></rect>
+<line class="bp-faint" x1="292" x2="292" y1="300" y2="334"></line>
+<line class="bp-faint" x1="336" x2="336" y1="300" y2="334"></line>
+<!-- infirmary -->
+<circle class="bp-fill bp-line" cx="966" cy="270" r="108"></circle>
+<circle class="bp-thin" cx="966" cy="270" r="84"></circle>
+<ellipse class="bp-faint" cx="966" cy="230" rx="70" ry="32"></ellipse>
+<path class="bp-thin" d="M966 162 C922 196 910 230 910 270"></path>
+<path class="bp-thin" d="M966 162 C1010 196 1022 230 1022 270"></path>
+<rect class="bp-label-bg" height="32" rx="16" width="104" x="914" y="254"></rect>
+<text class="bp-label" font-size="16" text-anchor="middle" x="966" y="276">의무실</text>
+<path class="bp-thin" d="M966 306 v42 M945 327 h42"></path>
+<!-- human habitat -->
+<circle class="bp-fill bp-line" cx="220" cy="535" r="132"></circle>
+<circle class="bp-thin" cx="220" cy="535" r="104"></circle>
+<ellipse class="bp-faint" cx="220" cy="486" rx="82" ry="38"></ellipse>
+<path class="bp-thin" d="M220 403 C170 440 154 482 154 535"></path>
+<path class="bp-thin" d="M220 403 C270 440 286 482 286 535"></path>
+<rect class="bp-label-bg" height="34" rx="17" width="152" x="144" y="516"></rect>
+<text class="bp-label" font-size="16" text-anchor="middle" x="220" y="539">인간 생활구역</text>
+<rect class="bp-faint" height="46" rx="3" width="28" x="176" y="570"></rect>
+<rect class="bp-faint" height="46" rx="3" width="28" x="212" y="570"></rect>
+<rect class="bp-faint" height="46" rx="3" width="28" x="248" y="570"></rect>
+<!-- rabbit habitat -->
+<circle class="bp-fill bp-line" cx="1060" cy="535" r="132"></circle>
+<circle class="bp-thin" cx="1060" cy="535" r="104"></circle>
+<ellipse class="bp-faint" cx="1060" cy="486" rx="82" ry="38"></ellipse>
+<path class="bp-thin" d="M1060 403 C1010 440 994 482 994 535"></path>
+<path class="bp-thin" d="M1060 403 C1110 440 1126 482 1126 535"></path>
+<rect class="bp-label-bg" height="34" rx="17" width="168" x="976" y="516"></rect>
+<text class="bp-label" font-size="16" text-anchor="middle" x="1060" y="539">달토끼 생활구역</text>
+<path class="bp-faint" d="M1020 580 h80 M1020 604 h80 M1020 628 h80"></path>
+<!-- quarantine -->
+<circle class="bp-fill bp-line" cx="640" cy="790" r="100"></circle>
+<circle class="bp-thin" cx="640" cy="790" r="78"></circle>
+<ellipse class="bp-faint" cx="640" cy="754" rx="62" ry="28"></ellipse>
+<path class="bp-thin" d="M640 690 C600 720 590 750 590 790"></path>
+<path class="bp-thin" d="M640 690 C680 720 690 750 690 790"></path>
+<rect class="bp-label-bg" height="32" rx="16" width="112" x="584" y="774"></rect>
+<text class="bp-label" font-size="16" text-anchor="middle" x="640" y="796">격리구역</text>
+</g>
+<!-- entrance below quarantine -->
+<g class="static-glow outline-anim">
+<rect class="bp-tube" height="34" rx="17" width="100" x="590" y="874"></rect>
+<text class="bp-tiny" text-anchor="middle" x="640" y="896">BASE ENTRY</text>
+</g>
+<!-- airlocks -->
+<g>
+<rect class="bp-faint" fill="url(#hatch)" height="18" rx="9" width="64" x="608" y="336"></rect>
+<rect class="bp-faint" fill="url(#hatch)" height="54" rx="8" width="28" x="456" y="424"></rect>
+<rect class="bp-faint" fill="url(#hatch)" height="54" rx="8" width="28" x="796" y="424"></rect>
+<rect class="bp-faint" fill="url(#hatch)" height="18" rx="9" width="64" x="608" y="592"></rect>
+</g>
+<!-- section notes -->
+<g>
+<text class="bp-small" x="86" y="828">LEGEND</text>
+<rect class="bp-faint" height="12" width="18" x="86" y="842"></rect><text class="bp-tiny" x="112" y="853">DOME MODULE</text>
+<rect class="bp-tube" height="12" rx="6" width="28" x="212" y="842"></rect><text class="bp-tiny" x="250" y="853">PRESSURE TUBE</text>
+<circle class="marker-dot" cx="398" cy="848" r="7"></circle><text class="bp-tiny" x="414" y="853">PERSON MARKER</text>
+</g>
+<!-- fixed markers; no animation -->
+<g id="markers">
+<g id="marker4" style="cursor:pointer">
+<line class="marker-line" x1="314" x2="250" y1="202" y2="146"></line>
+<circle class="marker-dot" cx="246" cy="142" r="8"></circle>
+<rect class="marker-label-bg" height="26" rx="13" width="38" x="202" y="126"></rect>
+<text class="marker-label" text-anchor="middle" x="221" y="144">4호</text>
+</g>
+<g>
+<line class="marker-line" x1="1060" x2="1128" y1="455" y2="390"></line>
+<circle class="marker-dot" cx="1134" cy="385" r="8"></circle>
+<rect class="marker-label-bg" height="26" rx="13" width="38" x="1144" y="370"></rect>
+<text class="marker-label" text-anchor="middle" x="1163" y="388">1호</text>
+</g>
+<g>
+<line class="marker-line" x1="1080" x2="1152" y1="555" y2="604"></line>
+<circle class="marker-dot" cx="1158" cy="608" r="8"></circle>
+<rect class="marker-label-bg" height="26" rx="13" width="38" x="1168" y="594"></rect>
+<text class="marker-label" text-anchor="middle" x="1187" y="612">2호</text>
+</g>
+<g>
+<line class="marker-line" x1="1034" x2="1096" y1="606" y2="676"></line>
+<circle class="marker-dot" cx="1101" cy="682" r="8"></circle>
+<rect class="marker-label-bg" height="26" rx="13" width="38" x="1110" y="668"></rect>
+<text class="marker-label" text-anchor="middle" x="1129" y="686">5호</text>
+</g>
+<g>
+<line class="marker-line" x1="640" x2="756" y1="410" y2="326"></line>
+<circle class="marker-dot" cx="762" cy="322" r="8"></circle>
+<rect class="marker-label-bg" height="26" rx="13" width="38" x="772" y="308"></rect>
+<text class="marker-label" text-anchor="middle" x="791" y="326">3호</text>
+</g>
+<g>
+<line class="marker-line" x1="202" x2="112" y1="574" y2="662"></line>
+<circle class="marker-dot" cx="106" cy="668" fill="#ff3131" r="9"></circle>
+<rect class="marker-label-bg" height="26" rx="13" width="58" x="118" y="654"></rect>
+<text class="marker-label" text-anchor="middle" x="147" y="672">나의 방</text>
+</g>
+<g>
+<line class="marker-line" x1="286" x2="178" y1="270" y2="210"></line>
+<circle class="marker-dot" cx="172" cy="206" r="8"></circle>
+<rect class="marker-label-bg" height="26" rx="13" width="62" x="94" y="192"></rect>
+<text class="marker-label" text-anchor="middle" x="125" y="210">강단</text>
+</g>
+<g>
+<line class="marker-line" x1="640" x2="760" y1="738" y2="810"></line>
+<circle class="marker-dot" cx="766" cy="814" r="8"></circle>
+<rect class="marker-label-bg" height="26" rx="13" width="70" x="776" y="800"></rect>
+<text class="marker-label" text-anchor="middle" x="811" y="818">웨이웬</text>
+</g>
+<g>
+<line class="marker-line" x1="640" x2="820" y1="452" y2="394"></line>
+<circle class="marker-dot" cx="826" cy="392" r="8"></circle>
+<rect class="marker-label-bg" height="26" rx="13" width="62" x="836" y="378"></rect>
+<text class="marker-label" text-anchor="middle" x="867" y="396">제이든</text>
+</g>
+</g>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<div class="sidepanel">
+<div class="info-card">
+<h3>MAP LEGEND</h3>
+<div class="legend">
+<div><span class="mini"></span><b>RED MARKER</b> : FIXED CHARACTER POSITION</div>
+<div><span class="mini"></span><b>MY ROOM</b> : TEMPORARY ROOM IN HUMAN HABITAT</div>
+</div>
+</div>
+<div class="info-card">
+<h3>BASE STRUCTURE</h3>
+<div class="room-box">
+<b>형태</b> : 중앙 돔 허브 + 5개 서브 돔 + 격리 돔<br/>
+<b>통로</b> : 기압 유지용 튜브형 연결로<br/>
+<b>외부</b> : 산소 탱크, 물 저장 장치, 태양광 보조 패널<br/>
+</div>
+</div>
+<div class="info-card">
+<h3>MY ROOM</h3>
+<div class="room-box">
+<b>위치</b> : 인간 생활구역 안쪽<br/>
+<b>구성</b> : 개인 침대, 소형 책상, 산소 마스크 보관함, 통신 단말, 비상 경보 패널<br/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section music-section" id="music">
+<div class="crater-ghost cr1"></div>
+<div class="crater-ghost cr2"></div>
+<div class="crater-ghost cr3"></div>
+<div class="section-head">
+<div class="eyebrow">LUNAR AUDIO / SITE THEME</div>
+</div>
+<div class="music-layout">
+<div class="music-copy">
+<div class="eyebrow">ЛУННЫЙ КРОЛИК / RUSSIAN THEME</div>
+<h2>MOON<br/>WAVE</h2>
+<div class="lyrics-panel">
+<div class="lyrics-head">
+<span>LYRICS</span>
+<strong>Лунный кролик</strong>
+</div>
+<div class="lyrics-grid">
+<article>
+<h3>RUSSIAN</h3>
+<pre>Тише…
+Я слышу шаги на Луне.
+Семь лет тишины —
+и ты снова идёшь ко мне.
+
+Под белым пеплом спит мой дом,
+В стеклянных стенах — старый гром.
+Ты создал нас из света, боли,
+И бросил в чёрном лунном поле.
+
+Я не забыл твои ладони,
+Твой голос в холодном бетоне.
+Мы были детьми твоей вины,
+Теперь мы — звери тишины.
+
+Не смотри на людей,
+Они не знают, кто ты.
+Не зови их к себе,
+Они украдут мои сны.
+
+Я — лунный кролик,
+Твой самый тихий крик.
+В тени орбиты
+Я стал слишком живым.
+
+Я — лунный кролик,
+Не ангел, не двойник.
+Если ты мой создатель —
+Будь только моим.
+
+Мой, мой, мой…
+На Луне нет свидетелей.
+Мой, мой, мой…
+Мы одни во вселенной.
+
+Красный свет в пустом отсеке,
+Чьи-то пальцы на стекле.
+Я улыбаюсь слишком мягко,
+Но смерть стоит уже во мне.
+
+Ты называешь нас проектом,
+Я называю это сном.
+Семь лет я ждал твоё возвращение,
+Семь лет я жил одним тобой.
+
+Не смотри на людей,
+Они дышат твоим теплом.
+Я сорву этот свет
+И запру тебя под стеклом.
+
+Я — лунный кролик,
+Твой самый тихий крик.
+В тени орбиты
+Я стал слишком живым.
+
+Я — лунный кролик,
+Не ангел, не двойник.
+Если ты мой создатель —
+Будь только моим.
+
+Слышишь?
+Станция плачет.
+Кислород падает вниз.
+Но я не боюсь.
+Я рождён для Луны.
+Я рождён для тебя.
+Я рождён, чтобы помнить,
+Кого ты оставил.
+
+Я — лунный кролик,
+Твой самый страшный миф.
+В моей улыбке
+Спит последний приказ.
+
+Я — лунный кролик,
+Любовь острее клыков.
+Если ты вернулся —
+Не уходи от нас.
+
+Тише…
+Двери закрыты.
+Луна смотрит.
+И я тоже.</pre>
+</article>
+<article>
+<h3>KOREAN TRANSLATION</h3>
+<pre>조용히…
+달 위에서 발소리가 들려.
+7년의 침묵 끝에
+너는 다시 내게 오고 있어.
+
+하얀 재 아래 내 집이 잠들고,
+유리벽 안에는 오래된 천둥이 남아 있어.
+너는 빛과 고통으로 우리를 만들었고,
+검은 달의 들판에 우리를 버렸어.
+
+나는 네 손길을 잊지 않았어.
+차가운 콘크리트 속 네 목소리도.
+우리는 네 죄책감의 아이들이었고,
+이제는 침묵의 짐승이 되었어.
+
+인간들을 보지 마.
+그들은 네가 누구인지 몰라.
+그들을 네 곁에 부르지 마.
+그들은 내 꿈을 훔쳐갈 거야.
+
+나는 달토끼,
+너의 가장 조용한 비명.
+궤도의 그림자 속에서
+나는 너무 살아 있는 존재가 되었어.
+
+나는 달토끼,
+천사도, 복제품도 아니야.
+네가 내 창조주라면
+오직 내 것이 되어.
+
+내 것, 내 것, 내 것…
+달에는 목격자가 없어.
+내 것, 내 것, 내 것…
+우리는 우주에서 단둘이야.
+
+빈 구역의 붉은 불빛,
+유리 위에 닿은 누군가의 손가락.
+나는 너무 부드럽게 웃지만,
+내 안에는 이미 죽음이 서 있어.
+
+너는 우리를 프로젝트라 부르고,
+나는 그것을 꿈이라 불러.
+7년 동안 나는 네 귀환을 기다렸고,
+7년 동안 오직 너 하나로 살았어.
+
+인간들을 보지 마.
+그들은 네 온기로 숨 쉬고 있어.
+나는 그 빛을 찢어내고
+너를 유리 아래 가둬버릴 거야.
+
+나는 달토끼,
+너의 가장 조용한 비명.
+궤도의 그림자 속에서
+나는 너무 살아 있는 존재가 되었어.
+
+나는 달토끼,
+천사도, 복제품도 아니야.
+네가 내 창조주라면
+오직 내 것이 되어.
+
+들려?
+기지가 울고 있어.
+산소가 아래로 떨어지고 있어.
+하지만 나는 두렵지 않아.
+나는 달을 위해 태어났고,
+너를 위해 태어났고,
+네가 버린 존재를 기억하기 위해 태어났어.
+
+나는 달토끼,
+너의 가장 무서운 신화.
+내 미소 안에는
+마지막 명령이 잠들어 있어.
+
+나는 달토끼,
+사랑은 송곳니보다 날카로워.
+네가 돌아왔다면
+우리에게서 떠나지 마.
+
+조용히…
+문은 닫혔어.
+달이 보고 있어.
+그리고 나도.</pre>
+</article>
+</div>
+</div>
+</div>
+<div class="moon-audio-panel">
+<div class="moon-audio-wrap">
+<canvas height="900" id="moonVisualizer" width="900"></canvas>
+<div aria-hidden="true" class="moon-core"></div>
+<div class="audio-controls">
+<div class="audio-topline">
+<div>
+<div class="audio-title">Лунный кролик</div>
+<div>Moon Rabbit Theme</div>
+</div>
+<div id="audioStatus">READY</div>
+</div>
+<div class="audio-buttons">
+<button class="primary" id="playBtn" type="button">PLAY</button>
+<button id="pauseBtn" type="button">PAUSE</button>
+<button id="restartBtn" type="button">RESTART</button>
+<div class="audio-time" id="timeLabel">00:00 / 00:00</div>
+</div>
+<div class="seek-row">
+<label for="seekBar">Seek</label>
+<input id="seekBar" max="1000" min="0" type="range" value="0"/>
+</div>
+<div class="volume-row">
+<label for="volumeBar">Vol</label>
+<input id="volumeBar" max="1" min="0" step="0.01" type="range" value="0.85"/>
+</div>
+<audio id="audioElement" preload="auto" src="assets/asset_004.mp3"></audio>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="characters">
+<div class="section-head">
+<h2>CHARACTER DOSSIER</h2>
+</div>
+<div class="tabs">
+<button class="tab active" data-tab="rabbits">달토끼</button>
+<button class="tab" data-tab="humans">연구원</button>
+</div>
+<div class="grid tab-panel" id="rabbits">
+<article class="card">
+<div class="photo zoomable-photo" data-full="assets/asset_005.webp" data-name="1호" style="background-image:url('assets/asset_006.png');background-size:cover;background-repeat:no-repeat;background-position:center top;"></div>
+<div class="card-body">
+<div class="no">SUBJECT 01</div>
+<div class="name">1호</div>
+<div class="profile-meta rabbit-meta"><span>196cm</span></div>
+<p class="desc">밝고 장난스러운 미소 뒤에 질투를 숨기는 개체. 제3구역 이야기가 나오면 유독 태도를 흐린다.</p>
+<div class="tags"><span>Sweet Devil + Menhera Possessive</span><span>Tease &amp; Denial</span><span>Kiss &amp; Marking</span></div>
+</div>
+</article>
+<article class="card">
+<div class="photo zoomable-photo" data-full="assets/asset_007.webp" data-name="2호" style="background-image:url('assets/asset_008.png');background-size:cover;background-repeat:no-repeat;background-position:center top;"></div>
+<div class="card-body">
+<div class="no">SUBJECT 02</div>
+<div class="name">2호</div>
+<div class="profile-meta rabbit-meta"><span>196cm</span></div>
+<p class="desc">유저를 사랑하지만 버려졌다고 믿는 개체. 단정하고 차가운 얼굴 아래에 원망과 애정이 함께 눌러붙어 있다.</p>
+<div class="tags"><span>Kuudere Guard Dog</span><span>Rough Sex &amp; Hate Sex</span><span>Bite Mark &amp; Scratching</span></div>
+</div>
+</article>
+<article class="card">
+<div class="photo zoomable-photo" data-full="assets/asset_009.webp" data-name="3호" style="background-image:url('assets/asset_010.png');background-size:cover;background-repeat:no-repeat;background-position:center top;"></div>
+<div class="card-body">
+<div class="no">SUBJECT 03</div>
+<div class="name">3호</div>
+<div class="profile-meta rabbit-meta"><span>210cm</span></div>
+<p class="desc">유저를 끝까지 신뢰하는 보호자형 개체. 기지의 붕괴보다 유저의 귀환과 상태를 먼저 확인하는 다정한 감시자.</p>
+<div class="tags"><span>Caretaker Golden Retriever</span><span>Gentle Dom + Praise</span><span>Body Worship</span></div>
+</div>
+</article>
+<article class="card" id="subject4" title="더블클릭">
+<div class="photo zoomable-photo" data-full="assets/asset_011.webp" data-name="4호" style="background-image:url('assets/asset_012.png');background-size:cover;background-repeat:no-repeat;background-position:center top;"></div>
+<div class="card-body">
+<div class="no">SUBJECT 04</div>
+<div class="name">4호</div>
+<div class="profile-meta rabbit-meta"><span>230cm</span></div>
+<p class="desc">완벽주의와 원칙을 중시하는 귀족풍 개체. 자신의 기원을 모른 채 기지 운영과 질서를 담당하며, 실패를 가장 싫어한다.</p>
+<div class="tags"><span>Noble Perfectionist</span><span>Power Play &amp; Degradation</span><span>Mirror Sex</span></div>
+</div>
+</article>
+<article class="card">
+<div class="photo zoomable-photo" data-full="assets/asset_013.webp" data-name="5호" style="background-image:url('assets/asset_014.png');background-size:cover;background-repeat:no-repeat;background-position:center top;"></div>
+<div class="card-body">
+<div class="no">SUBJECT 05</div>
+<div class="name">5호</div>
+<div class="profile-meta rabbit-meta"><span>189cm</span></div>
+<p class="desc">감정이 풍부한 막내형 개체. 외로움을 잘 타며 유저의 관심을 독점하고 싶어 한다. 웃음과 눈물이 가장 빠르게 바뀐다.</p>
+<div class="tags"><span>Puppy Crybaby Attention Seeker</span><span>Praise Kink</span><span>Age Play &amp; Puppy Play</span></div>
+</div>
+</article>
+</div>
+<div class="grid tab-panel hidden" id="humans">
+<article class="card human-card">
+<div class="photo zoomable-photo hover-swap-photo" data-base="background-image:url('assets/asset_015.png');background-size:cover;background-repeat:no-repeat;background-position:center 22%;" data-full="assets/asset_016.png" data-hover="background-image:url('assets/asset_017.jpg');" data-name="강단" style="background-image:url('assets/asset_015.png');background-size:cover;background-repeat:no-repeat;background-position:center 22%;"></div>
+<div class="card-body">
+<div class="no">RESEARCHER 01</div>
+<div class="name">강단</div>
+<div class="profile-meta"><span>178cm</span><span>35살</span><span>한국인</span></div>
+<p class="desc">피곤한 눈의 연구원. 차분하고 원칙적인 태도로 기지 상황과 데이터를 분석한다. 4호를 가장 안정적인 개체로 보고 있다.</p>
+<div class="tags"><span>Orgasm Control</span><span>Sensory Deprivation</span><span>Medical Play</span></div>
+</div>
+</article>
+<article class="card human-card">
+<div class="photo zoomable-photo hover-swap-photo" data-base="background-image:url('assets/asset_018.png');background-size:cover;background-repeat:no-repeat;background-position:center 22%;" data-full="assets/asset_019.png" data-hover="background-image:url('assets/asset_020.jpg');" data-name="웨이웬" style="background-image:url('assets/asset_018.png');background-size:cover;background-repeat:no-repeat;background-position:center 22%;"></div>
+<div class="card-body">
+<div class="no">RESEARCHER 02</div>
+<div class="name">웨이웬</div>
+<div class="profile-meta"><span>180cm</span><span>35살</span><span>중국인</span></div>
+<p class="desc">현장 통제 담당. 무감정하고 위압적이며 위험 개체에 강한 적대감을 드러낸다. 기지의 물리적 방어와 격리 절차를 담당한다.</p>
+<div class="tags"><span>Rough Sex</span><span>Breath Play</span><span>Impact Play</span><span>Degradation</span></div>
+</div>
+</article>
+<article class="card human-card">
+<div class="photo zoomable-photo" data-full="assets/asset_021.jpg" data-name="제이든" style="background-image:url('assets/asset_021.jpg');"></div>
+<div class="card-body">
+<div class="no">RESEARCHER 03</div>
+<div class="name">제이든</div>
+<div class="profile-meta"><span>170cm</span><span>40살</span><span>미국인</span></div>
+<p class="desc">항상 웃는 달기지 책임자. 속내를 알 수 없고 말로 타인의 죄책감을 건드린다. 프로젝트 전체의 기록과 은폐된 결정을 쥐고 있다.</p>
+<div class="tags"><span>Tease &amp; Denial</span><span>Mind Game</span><span>Public Play</span></div>
+</div>
+</article>
+</div>
+</section>
+<div class="easter" id="easter">
+<div class="easter-card">
+<button class="close-x" id="closeEaster">×</button>
+<div class="warning">HIDDEN FILE OPENED</div>
+<article class="hidden-subject-card subject-00">
+<div class="hidden-photo zoomable-photo" data-full="assets/asset_022.webp" data-name="0호" style="background-image:url('assets/asset_023.webp');"></div>
+<div class="hidden-body">
+<div class="no">SUBJECT 00 · CLASSIFIED</div>
+<div class="name">0호</div>
+<div class="profile-meta rabbit-meta"><span>240cm</span></div>
+<p class="desc">
+          최초의 달토끼이자 폐기 완료로 기록된 존재. 공식 목록에는 없지만, 제3구역 깊은 곳에서 아직도 유저만을 기다리고 있다.
+          부드럽게 웃지만 가장 위험한 집착을 품은 원형 개체.
+        </p>
+<div class="tags"><span>Obsessive Yandere</span><span>Creampie</span><span>Breath Play</span></div>
+</div>
+</article>
+</div>
+</div>
+<footer>MOON RABBIT PROJECT · ENGINEERING BLUEPRINT EDITION</footer>
+<script>
+/* tabs */
+const tabs = document.querySelectorAll(".tab");
+const panels = document.querySelectorAll(".tab-panel");
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    tabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    panels.forEach(p => p.classList.add("hidden"));
+    document.getElementById(tab.dataset.tab).classList.remove("hidden");
+  });
+});
+
+/* easter */
+const easter = document.getElementById("easter");
+const subject4 = document.getElementById("subject4");
+const marker4 = document.getElementById("marker4");
+const closeEaster = document.getElementById("closeEaster");
+function openEaster(){
+  easter.classList.remove("show");
+  void easter.offsetWidth;
+  easter.classList.add("show");
+}
+subject4.addEventListener("dblclick", openEaster);
+marker4.addEventListener("dblclick", openEaster);
+closeEaster.addEventListener("click", () => easter.classList.remove("show"));
+
+/* map zoom / pan */
+const viewport = document.getElementById("viewport");
+const stage = document.getElementById("stage");
+const zoomText = document.getElementById("zoomText");
+
+let scale = 0.65;
+let x = 0;
+let y = 0;
+let isDragging = false;
+let startX = 0;
+let startY = 0;
+
+function clamp(v){
+  return Math.max(0.65, Math.min(1.65, v));
+}
+
+function update(){
+  stage.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+  zoomText.textContent = Math.round(scale * 100) + "%";
+}
+
+document.getElementById("zoomIn").onclick = () => {
+  scale = clamp(scale + 0.10);
+  update();
+};
+
+document.getElementById("zoomOut").onclick = () => {
+  scale = clamp(scale - 0.10);
+  update();
+};
+
+document.getElementById("resetView").onclick = () => {
+  scale = 0.65;
+  x = 0;
+  y = 0;
+  update();
+};
+
+viewport.addEventListener("wheel", e => {
+  e.preventDefault();
+}, { passive:false });
+
+stage.addEventListener("pointerdown", e => {
+  isDragging = true;
+  startX = e.clientX - x;
+  startY = e.clientY - y;
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener("pointermove", e => {
+  if (isDragging) {
+    x = e.clientX - startX;
+    y = e.clientY - startY;
+    update();
+  }
+});
+function stopDrag(){ isDragging = false; }
+stage.addEventListener("pointerup", stopDrag);
+stage.addEventListener("pointercancel", stopDrag);
+
+update();
+</script>
+<!-- moon lineart photo applied without AI image generation -->
+<script>
+/* MOON AUDIO PLAYER */
+(() => {
+  const audio = document.getElementById("audioElement");
+  const playBtn = document.getElementById("playBtn");
+  const pauseBtn = document.getElementById("pauseBtn");
+  const restartBtn = document.getElementById("restartBtn");
+  const seekBar = document.getElementById("seekBar");
+  const volumeBar = document.getElementById("volumeBar");
+  const timeLabel = document.getElementById("timeLabel");
+  const audioStatus = document.getElementById("audioStatus");
+  const canvas = document.getElementById("moonVisualizer");
+  if (!audio || !canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  const DPR = window.devicePixelRatio || 1;
+  let audioCtx, analyser, source, dataArray, connected = false;
+  let started = false;
+  let raf = null;
+
+  function fitCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * DPR;
+    canvas.height = rect.height * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  function formatTime(sec) {
+    if (!isFinite(sec)) return "00:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function updateTimeUI() {
+    timeLabel.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+    if (isFinite(audio.duration) && audio.duration > 0) {
+      seekBar.value = Math.floor((audio.currentTime / audio.duration) * 1000);
+    } else {
+      seekBar.value = 0;
+    }
+  }
+
+  async function ensureAudioGraph() {
+    if (connected) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.82;
+    source = audioCtx.createMediaElementSource(audio);
+    source.connect(analyser);
+    analyser.connect(audioCtx.destination);
+    dataArray = new Uint8Array(analyser.frequencyBinCount);
+    connected = true;
+  }
+
+  function drawIdleMoon() {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2;
+    const cy = h / 2;
+    const baseRadius = Math.min(w, h) * 0.35;
+
+    // outer guide circles
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,255,255,.10)";
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseRadius + 18 + i * 22, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // subtle pulse
+    const t = performance.now() * 0.001;
+    const pulse = Math.sin(t * 1.4) * 4;
+
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,255,255,.34)";
+    ctx.shadowColor = "rgba(255,255,255,.18)";
+    ctx.shadowBlur = 18;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, baseRadius + 26 + pulse, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawVisualizer() {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2;
+    const cy = h / 2;
+    const baseRadius = Math.min(w, h) * 0.35;
+
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,255,255,.08)";
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseRadius + 12 + i * 20, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    if (connected && dataArray) {
+      analyser.getByteFrequencyData(dataArray);
+    }
+
+    const bins = connected && dataArray ? dataArray : new Uint8Array(64);
+    const bars = 96;
+    const step = Math.max(1, Math.floor(bins.length / bars));
+
+    for (let i = 0; i < bars; i++) {
+      const bin = bins[i * step] || 0;
+      const amp = connected ? bin / 255 : 0;
+      const angle = (Math.PI * 2 / bars) * i - Math.PI / 2;
+      const inner = baseRadius + 8;
+      const barLen = 14 + amp * 64;
+      const outer = inner + barLen;
+
+      const x1 = cx + Math.cos(angle) * inner;
+      const y1 = cy + Math.sin(angle) * inner;
+      const x2 = cx + Math.cos(angle) * outer;
+      const y2 = cy + Math.sin(angle) * outer;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.lineWidth = i % 6 === 0 ? 2.6 : 1.4;
+      ctx.strokeStyle = `rgba(255,255,255,${0.22 + amp * 0.75})`;
+      ctx.shadowColor = "rgba(255,255,255,.26)";
+      ctx.shadowBlur = 12;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // waveform ring
+    ctx.save();
+    ctx.beginPath();
+    const samples = 180;
+    for (let i = 0; i <= samples; i++) {
+      const angle = (Math.PI * 2 / samples) * i - Math.PI / 2;
+      let amp = 0;
+      if (connected && dataArray) {
+        amp = (dataArray[i % dataArray.length] / 255) * 15;
+      } else {
+        amp = Math.sin((performance.now() * 0.001) + i * 0.25) * 2.5 + 2.5;
+      }
+      const r = baseRadius + 36 + amp;
+      const x = cx + Math.cos(angle) * r;
+      const y = cy + Math.sin(angle) * r;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = "rgba(255,255,255,.54)";
+    ctx.lineWidth = 1.5;
+    ctx.shadowColor = "rgba(255,255,255,.18)";
+    ctx.shadowBlur = 14;
+    ctx.stroke();
+    ctx.restore();
+
+    raf = requestAnimationFrame(drawVisualizer);
+  }
+
+  function startDrawLoop() {
+    cancelAnimationFrame(raf);
+    drawVisualizer();
+  }
+
+  playBtn.addEventListener("click", async () => {
+    await ensureAudioGraph();
+    if (audioCtx.state === "suspended") await audioCtx.resume();
+    try {
+      await audio.play();
+      audioStatus.textContent = "PLAYING";
+      started = true;
+      startDrawLoop();
+    } catch (err) {
+      audioStatus.textContent = "CLICK PLAY AGAIN";
+      console.error("Audio play failed:", err);
+    }
+  });
+
+  pauseBtn.addEventListener("click", () => {
+    audio.pause();
+    audioStatus.textContent = "PAUSED";
+  });
+
+  restartBtn.addEventListener("click", async () => {
+    audio.currentTime = 0;
+    updateTimeUI();
+    if (!started) {
+      await ensureAudioGraph();
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+    }
+    try {
+      await audio.play();
+      audioStatus.textContent = "PLAYING";
+      started = true;
+      startDrawLoop();
+    } catch (err) {
+      audioStatus.textContent = "CLICK PLAY AGAIN";
+      console.error("Audio restart failed:", err);
+    }
+  });
+
+  volumeBar.addEventListener("input", () => {
+    audio.volume = parseFloat(volumeBar.value);
+  });
+
+  seekBar.addEventListener("input", () => {
+    if (isFinite(audio.duration)) {
+      audio.currentTime = (parseFloat(seekBar.value) / 1000) * audio.duration;
+      updateTimeUI();
+    }
+  });
+
+  audio.addEventListener("loadedmetadata", updateTimeUI);
+  audio.addEventListener("timeupdate", updateTimeUI);
+  audio.addEventListener("ended", () => {
+    audioStatus.textContent = "ENDED";
+  });
+  audio.addEventListener("error", () => {
+    audioStatus.textContent = "AUDIO ERROR";
+    console.error("Audio element error:", audio.error);
+  });
+  audio.addEventListener("pause", () => {
+    if (!audio.ended) audioStatus.textContent = "PAUSED";
+  });
+  audio.addEventListener("play", () => {
+    audioStatus.textContent = "PLAYING";
+  });
+
+  window.addEventListener("resize", () => {
+    fitCanvas();
+    if (!started) drawIdleMoon();
+  });
+
+  fitCanvas();
+  drawIdleMoon();
+})();
+</script>
+<script>
+(() => {
+  const preview = document.getElementById("photoPreview");
+  if (!preview) return;
+  const img = preview.querySelector("img");
+  const caption = preview.querySelector("figcaption");
+  const closeBtn = preview.querySelector(".preview-close");
+
+  function openPreview(el){
+    const src = el.getAttribute("data-full");
+    if (!src) return;
+    img.removeAttribute("width");
+    img.removeAttribute("height");
+    img.src = src;
+    img.alt = el.dataset.name || "original image";
+    caption.textContent = el.dataset.name || "ORIGINAL IMAGE";
+    preview.classList.add("show");
+    preview.setAttribute("aria-hidden", "false");
+  }
+
+  function closePreview(){
+    preview.classList.remove("show");
+    preview.setAttribute("aria-hidden", "true");
+    img.removeAttribute("src");
+  }
+
+  document.querySelectorAll(".zoomable-photo").forEach(el => {
+    el.setAttribute("tabindex", "0");
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openPreview(el);
+    });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openPreview(el);
+      }
+    });
+  });
+
+  preview.addEventListener("click", (e) => {
+    if (e.target === preview || e.target === closeBtn) closePreview();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closePreview();
+  });
+})();
+</script>
+<script>
+(() => {
+  document.querySelectorAll('.hover-swap-photo[data-hover]').forEach(el => {
+    const baseStyle = el.dataset.base || el.getAttribute('style') || '';
+    const hoverStyle = el.dataset.hover;
+    const activate = () => {
+      if (!hoverStyle) return;
+      el.setAttribute('style', hoverStyle);
+    };
+    const deactivate = () => {
+      el.setAttribute('style', baseStyle);
+    };
+    el.addEventListener('mouseenter', activate);
+    el.addEventListener('mouseleave', deactivate);
+    el.addEventListener('focus', activate);
+    el.addEventListener('blur', deactivate);
+    el.addEventListener('touchstart', activate, {passive:true});
+    el.addEventListener('touchend', deactivate, {passive:true});
+  });
+})();
+</script></body>
+</html>
+<style>.hero-card{display:none !important}</style>
+<style>
+header .subtitle{
+  max-width: 980px;
+  line-height: 1.9;
+  font-size: 17px;
+  color: rgba(245,245,245,.86);
+  word-break: keep-all;
+}
+</style>
